@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensor Detail / SHT20 — Greenhouse Melon IoT Monitoring</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F5F6F2',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F1EE',
+        'surface-elevated': '#FCFCFA',
+        'primary': '#24483A',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#2A4E3F',
+        'primary-muted': '#A8CFBC',
+        'primary-container': '#D1FAE6',
+        'on-primary-container': '#12372A',
+        'normal': '#2F7D5A',
+        'on-normal': '#FFFFFF',
+        'normal-container': '#E5F5EB',
+        'on-normal-container': '#12372A',
+        'warning': '#B7791F',
+        'on-warning': '#19211D',
+        'warning-container': '#FFF4E0',
+        'on-warning-container': '#5C3A08',
+        'critical': '#C2413B',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FFEDEA',
+        'on-critical-container': '#410002',
+        'on-surface': '#1F2924',
+        'on-surface-muted': '#56615A',
+        'outline': '#DCE2DC',
+        'outline-strong': '#C1C8C3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'metric': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'caption': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'metric-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'metric-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'caption': ['11px', { lineHeight: '15px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;600;700&amp;family=Lato:wght@400;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside id="app-sidebar" class="hidden w-60 shrink-0 min-h-[1024px] bg-primary text-on-primary flex-col justify-between p-gutter-md border-r border-primary-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1"><div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-8 h-8 rounded bg-primary-soft flex items-center justify-center text-primary-container shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span></div>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md tracking-wide text-on-primary">GREENHOUSE MELON</p>
+            <p data-design-text-token="caption" class="font-caption text-caption text-primary-muted">IoT Monitoring</p>
+          </div>
+        </div><button type="button" onclick="toggleSidebar(false)" aria-label="Tutup sidebar" class="w-8 h-8 rounded flex items-center justify-center text-primary-muted hover:bg-primary-soft hover:text-on-primary shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span></button></div>
+
+        <nav aria-label="Navigasi utama" class="flex flex-col gap-1">
+          <a href="../02-overview-waspada/OverviewWaspada.html" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded text-primary-muted hover:bg-primary-soft hover:text-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span></span>
+          </a>
+          <a href="../03-sensors/Sensors.html" onclick="toggleSidebar(false)" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded bg-primary-soft text-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Sensors</span></span>
+          </a>
+          <a href="../06-alerts-all/AlertsAll.html" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded text-primary-muted hover:bg-primary-soft hover:text-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Alerts</span></span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning text-on-warning tabular-nums"><span data-design-text-token="label-sm" class="font-label text-label-sm">2</span></span>
+          </a>
+          <a href="../09-history-normal/HistoryNormal.html" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded text-primary-muted hover:bg-primary-soft hover:text-on-primary transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span><span data-design-text-token="label-lg" class="font-label text-label-lg">History</span></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="px-3 py-3 rounded bg-primary-soft flex flex-col gap-1">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-muted">System status</p>
+        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-normal shrink-0"></span><span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">6 sensors online</span></div>
+        <p data-design-text-token="caption" class="font-caption text-caption text-primary-muted">Sinkronisasi otomatis aktif</p>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-10 bg-surface border-b border-outline px-gutter-lg py-4 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" id="sidebar-toggle-btn" onclick="toggleSidebar()" aria-label="Buka atau tutup menu navigasi" aria-expanded="false" aria-controls="app-sidebar" class="w-10 h-10 rounded border border-outline bg-background hover:bg-surface-elevated hover:border-outline-strong flex items-center justify-center text-on-surface shrink-0 transition-colors duration-state-change"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span></button>
+          <div class="flex flex-col gap-1">
+            <a href="../03-sensors/Sensors.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline inline-flex items-center gap-1">← Kembali ke sensor</a>
+            <div class="flex items-center gap-3">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">SHT20</h1>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Suhu dan kelembapan udara · Kanopi</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-2.5">
+            <span data-design-text-token="metric-md" class="font-metric text-metric-md text-on-surface tabular-nums">29.1 °C · 68% RH</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-normal-container text-on-normal-container"><span class="w-1.5 h-1.5 rounded-full bg-normal"></span><span data-design-text-token="label-md" class="font-label text-label-md">NORMAL</span></span>
+          </div>
+          <div class="text-right border-l border-outline pl-gutter-md"><p data-design-text-token="caption" class="font-caption text-caption text-on-surface-muted">Terhubung · Diperbarui 5 detik lalu</p></div>
+          <span id="live-datetime" class="font-mono text-caption text-on-surface-muted tabular-nums border-l border-outline pl-gutter-md">2 Des 2026 · 14:32:00 WIB</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-[1280px] w-full mx-auto flex flex-col gap-section">
+        <section aria-label="Grafik SHT20" class="bg-surface border border-outline rounded p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 id="chart-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tren Kelembapan Udara (24 jam)</h2>
+              <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-muted">Kelembapan kanopi stabil di rentang ideal 60–80% RH</p>
+            </div>
+            <div class="inline-flex items-center gap-1 p-1 bg-background border border-outline rounded" role="tablist" aria-label="Rentang waktu">
+              <button type="button" id="dur-1h" onclick="setDuration(&#39;1h&#39;)" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-sm text-on-surface-muted hover:text-on-surface text-label-md font-label">1 jam</button>
+              <button type="button" id="dur-24h" onclick="setDuration(&#39;24h&#39;)" role="tab" aria-selected="true" class="px-3 py-1.5 rounded-sm bg-primary text-on-primary text-label-md font-label">24 jam</button>
+              <button type="button" id="dur-7d" onclick="setDuration(&#39;7d&#39;)" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-sm text-on-surface-muted hover:text-on-surface text-label-md font-label">7 hari</button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <svg id="chart-svg" class="w-full h-72" viewBox="0 0 880 260" aria-label="Grafik SHT20">
+              <line x1="60" y1="30" x2="860" y2="30" stroke="#DCE2DC" stroke-width="1"></line>
+              <line x1="60" y1="80" x2="860" y2="80" stroke="#DCE2DC" stroke-width="1"></line>
+              <line x1="60" y1="130" x2="860" y2="130" stroke="#DCE2DC" stroke-width="1"></line>
+              <line x1="60" y1="180" x2="860" y2="180" stroke="#DCE2DC" stroke-width="1"></line>
+              <line x1="60" y1="225" x2="860" y2="225" stroke="#DCE2DC" stroke-width="1"></line>
+              <line x1="60" y1="130" x2="860" y2="130" stroke="#2F7D5A" stroke-width="1.5" stroke-dasharray="5 5"></line>
+              <text x="68" y="123" fill="#2F7D5A" font-size="11" font-family="Lato">Batas aman (≥ 60% RH)</text>
+              <text x="52" y="34" text-anchor="end" fill="#68736C" font-size="11" font-family="Red Hat Mono">100%</text>
+              <text x="52" y="84" text-anchor="end" fill="#68736C" font-size="11" font-family="Red Hat Mono">80%</text>
+              <text x="52" y="134" text-anchor="end" fill="#68736C" font-size="11" font-family="Red Hat Mono">60%</text>
+              <text x="52" y="184" text-anchor="end" fill="#68736C" font-size="11" font-family="Red Hat Mono">40%</text>
+              <text x="52" y="229" text-anchor="end" fill="#68736C" font-size="11" font-family="Red Hat Mono">20%</text>
+              <polyline fill="none" stroke="#2F7D5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="60,90 255,96 450,114 645,108 840,104"></polyline>
+              <circle cx="840" cy="104" r="5" fill="#2F7D5A" stroke="#FFFFFF" stroke-width="2"></circle>
+              <text x="60" y="248" fill="#68736C" font-size="11" font-family="Red Hat Mono">00:00</text>
+              <text x="250" y="248" fill="#68736C" font-size="11" font-family="Red Hat Mono">06:00</text>
+              <text x="445" y="248" fill="#68736C" font-size="11" font-family="Red Hat Mono">12:00</text>
+              <text x="640" y="248" fill="#68736C" font-size="11" font-family="Red Hat Mono">18:00</text>
+              <text x="815" y="248" fill="#68736C" font-size="11" font-family="Red Hat Mono">Sekarang</text>
+            </svg>
+            <div class="absolute top-6 right-12 bg-surface border border-normal rounded px-3 py-2 shadow-sm pointer-events-none">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">5 detik lalu</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-normal-container tabular-nums">68% RH · Kelembapan ideal</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <section aria-label="Threshold legend" class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Threshold legend</h2>
+            <div class="flex flex-col divide-y divide-outline">
+              <div class="py-3 flex items-center justify-between"><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-normal"></span><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Normal</span></span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">60–80% RH</span></div>
+              <div class="py-3 flex items-center justify-between"><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Waspada</span></span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">45–59% / 81–88%</span></div>
+              <div class="py-3 flex items-center justify-between"><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-critical"></span><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Kritis</span></span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">&lt; 45% / &gt; 88%</span></div>
+            </div>
+          </section>
+
+          <section aria-label="Statistik" class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <h2 id="stats-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Statistics (24 jam)</h2>
+            <div class="flex flex-col divide-y divide-outline">
+              <div class="py-3 flex items-center justify-between"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Minimum</span><span id="stat-min" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">61% RH</span></div>
+              <div class="py-3 flex items-center justify-between"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Maksimum</span><span id="stat-max" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">76% RH</span></div>
+              <div class="py-3 flex items-center justify-between"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Rata-rata</span><span id="stat-avg" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">68% RH</span></div>
+            </div>
+          </section>
+
+          <section aria-label="Alert history" class="bg-surface border border-outline rounded p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Alert history</h2>
+            <div class="flex flex-col divide-y divide-outline">
+              <div class="py-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-normal-container text-on-normal-container"><span class="w-1.5 h-1.5 rounded-full bg-normal"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Normal</span></span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-muted">Stabil</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Kelembapan kanopi stabil di 68% RH</p>
+              </div>
+              <div class="py-3 flex flex-col gap-1"><p data-design-text-token="caption" class="font-caption text-caption text-on-surface-muted">0 alert aktif · Kanopi</p></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    var durConfig = {
+      '1h': { title: 'Tren Kelembapan Udara (1 jam)', stats: 'Statistics (1 jam)', min: '66% RH', max: '70% RH', avg: '68% RH', ticks: ['10:00', '10:15', '10:30', '10:45', 'Sekarang'], pts: '60,106 255,104 450,108 645,104 840,104', lastY: 104 },
+      '24h': { title: 'Tren Kelembapan Udara (24 jam)', stats: 'Statistics (24 jam)', min: '61% RH', max: '76% RH', avg: '68% RH', ticks: ['00:00', '06:00', '12:00', '18:00', 'Sekarang'], pts: '60,90 255,96 450,114 645,108 840,104', lastY: 104 },
+      '7d': { title: 'Tren Kelembapan Udara (7 hari)', stats: 'Statistics (7 hari)', min: '59% RH', max: '79% RH', avg: '69% RH', ticks: ['Sen', 'Sel', 'Rab', 'Kam', 'Min'], pts: '60,98 255,94 450,102 645,106 840,104', lastY: 104 }
+    };
+    function setDuration(d) {
+      ['1h', '24h', '7d'].forEach(function (k) {
+        var b = document.getElementById('dur-' + k);
+        b.setAttribute('aria-selected', k === d ? 'true' : 'false');
+        b.className = k === d ? 'px-3 py-1.5 rounded-sm bg-primary text-on-primary text-label-md font-label' : 'px-3 py-1.5 rounded-sm text-on-surface-muted hover:text-on-surface text-label-md font-label';
+      });
+      var c = durConfig[d];
+      document.getElementById('chart-title').textContent = c.title;
+      document.getElementById('stats-title').textContent = c.stats;
+      document.getElementById('stat-min').textContent = c.min;
+      document.getElementById('stat-max').textContent = c.max;
+      document.getElementById('stat-avg').textContent = c.avg;
+      var svg = document.getElementById('chart-svg');
+      svg.querySelector('polyline').setAttribute('points', c.pts);
+      svg.querySelector('circle').setAttribute('cy', c.lastY);
+      var texts = svg.querySelectorAll('text');
+      var len = texts.length;
+      for (var i = 0; i < 5; i++) { texts[len - 5 + i].textContent = c.ticks[i]; }
+    }
+    function toggleSidebar(forceOpen) {
+      var sidebar = document.getElementById('app-sidebar');
+      var btn = document.getElementById('sidebar-toggle-btn');
+      if (!sidebar) return;
+      var isHidden = sidebar.classList.contains('hidden');
+      var shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+      if (shouldOpen) { sidebar.classList.remove('hidden'); sidebar.classList.add('flex'); if (btn) btn.setAttribute('aria-expanded', 'true'); }
+      else { sidebar.classList.add('hidden'); sidebar.classList.remove('flex'); if (btn) btn.setAttribute('aria-expanded', 'false'); }
+    }
+    function updateLiveClock() {
+      var el = document.getElementById('live-datetime');
+      if (!el) return;
+      var now = new Date();
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      el.textContent = now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear() + ' · ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0') + ' WIB';
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+  </script>
+
+
+</body></html>
